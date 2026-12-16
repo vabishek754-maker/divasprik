@@ -18,9 +18,8 @@ export interface RouteMeta {
 export const routeMeta: Record<string, RouteMeta> = {
   home: {
     path: '/',
-    title: 'AI Enterprise Solutions & Software Development | Divasprik',
-    description:
-      'Divasprik builds AI enterprise solutions, AI-powered software, intelligent workflow automation and cloud platforms for businesses in India and worldwide, from Coimbatore.',
+    title: 'AI Software Development Company in Coimbatore | Divasprik',
+    description: 'Divasprik builds custom software, AI automation and digital products in Coimbatore for businesses across India and worldwide.',
     changefreq: 'weekly',
     priority: 1,
   },

@@ -4,12 +4,12 @@ import { technologies } from '../../../data/services'
 import { SectionHeading, g, t } from '../../common/SectionHeading'
 import { useReducedMotion } from '../../../hooks/useReducedMotion'
 import { EASE_LIQUID } from '../../../lib/animations'
-import imgAi from '../../../assets/images/svc-ai.jpg'
-import imgSphere from '../../../assets/images/showcase-sphere.jpg'
-import imgAutomation from '../../../assets/images/svc-automation.jpg'
-import imgApps from '../../../assets/images/svc-apps.jpg'
-import imgTeam from '../../../assets/images/team.jpg'
-import imgCloud from '../../../assets/images/svc-cloud.jpg'
+import imgAi from '../../../assets/images/ai-software-development.jpg'
+import imgSphere from '../../../assets/images/ai-glass-sphere-hero.jpg'
+import imgAutomation from '../../../assets/images/intelligent-automation.jpg'
+import imgApps from '../../../assets/images/custom-application-development.jpg'
+import imgTeam from '../../../assets/images/divasprik-team-meeting.jpg'
+import imgCloud from '../../../assets/images/enterprise-cloud-solutions.jpg'
 
 const techImages: Record<string, string> = {
   ai: imgAi,
@@ -98,6 +98,7 @@ export function Innovation() {
       <div className="container-x grid items-center gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <SectionHeading
+            as="p"
             id="innovation-title"
             eyebrow="Technology ecosystem"
             title={[t('Where Intelligence Meets'), g('Innovation.')]}

@@ -7,7 +7,7 @@ interface Props {
   title: string | Segment[]
   description?: ReactNode
   align?: 'left' | 'center'
-  as?: 'h1' | 'h2'
+  as?: 'h1' | 'h2' | 'p'
   id?: string
   className?: string
   size?: 'h1' | 'h2'

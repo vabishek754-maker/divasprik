@@ -3,7 +3,7 @@ import { Button } from '../../common/Button'
 import { TextReveal } from '../../animations/TextReveal'
 import { ScrollReveal } from '../../animations/ScrollReveal'
 import { ParallaxImage } from '../../animations/ParallaxImage'
-import teamImg from '../../../assets/images/team.jpg'
+import teamImg from '../../../assets/images/divasprik-team-meeting.jpg'
 
 export function AboutIntro() {
   return (

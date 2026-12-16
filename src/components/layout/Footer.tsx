@@ -10,7 +10,7 @@ import { scrollToTarget } from '../../lib/animations'
 export function Footer() {
   const year = new Date().getFullYear()
   return (
-    <footer className="relative mt-24 overflow-hidden bg-white sm:mt-32">
+    <footer className="relative overflow-hidden bg-white">
       <div className="divider-gradient" />
 
       <div className="container-x relative grid gap-12 py-16 sm:py-20 lg:grid-cols-12 lg:gap-8">

@@ -1,12 +1,12 @@
 import { useLayoutEffect, useRef, type PointerEvent } from 'react'
 import { gsap } from '../../../lib/animations'
 import { prefersReducedMotion } from '../../../hooks/useReducedMotion'
-import imgSphere from '../../../assets/images/showcase-sphere.jpg'
-import imgAi from '../../../assets/images/svc-ai.jpg'
-import imgAutomation from '../../../assets/images/svc-automation.jpg'
-import imgApps from '../../../assets/images/svc-apps.jpg'
-import imgCloud from '../../../assets/images/svc-cloud.jpg'
-import imgTeam from '../../../assets/images/team.jpg'
+import imgSphere from '../../../assets/images/ai-glass-sphere-hero.jpg'
+import imgAi from '../../../assets/images/ai-software-development.jpg'
+import imgAutomation from '../../../assets/images/intelligent-automation.jpg'
+import imgApps from '../../../assets/images/custom-application-development.jpg'
+import imgCloud from '../../../assets/images/enterprise-cloud-solutions.jpg'
+import imgTeam from '../../../assets/images/divasprik-team-meeting.jpg'
 
 /**
  * Floating cards in 3D space. Position, size and depth are in % of the stage so
@@ -80,9 +80,9 @@ export function FloatingGallery() {
       <div className="container-x">
         <div className="mx-auto max-w-3xl text-center">
           <p className="t-eyebrow !text-white/70">Our world</p>
-          <h2 id="gallery-title" className="t-h1 mt-5 text-white">
+          <p id="gallery-title" className="t-h1 mt-5 text-white">
             Where ideas take <em className="serif-accent text-magenta">shape.</em>
-          </h2>
+          </p>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-white/80">
             Applied AI, intelligent automation, custom applications and cloud platforms, crafted as one connected experience.
           </p>

@@ -36,12 +36,14 @@ export function ParallaxImage({ src, alt, className = '', imgClassName = '', dep
           scrollTrigger: { trigger: frame.current, start: 'top bottom', end: 'bottom top', scrub: true },
         },
       )
-      if (reveal) {
+      if (reveal && frame.current) {
+        // Keep the frame's rounded corners while the clip-path is applied.
+        const r = getComputedStyle(frame.current).borderTopLeftRadius || '0px'
         gsap.fromTo(
           frame.current,
-          { clipPath: 'inset(100% 0% 0% 0%)' },
+          { clipPath: `inset(100% 0% 0% 0% round ${r})` },
           {
-            clipPath: 'inset(0% 0% 0% 0%)',
+            clipPath: `inset(0% 0% 0% 0% round ${r})`,
             duration: 1.4,
             ease: 'expo.out',
             scrollTrigger: { trigger: frame.current, start: 'top 88%', once: true },
@@ -53,7 +55,7 @@ export function ParallaxImage({ src, alt, className = '', imgClassName = '', dep
   }, [depth, reveal])
 
   return (
-    <div ref={frame} className={`relative overflow-hidden ${className}`}>
+    <div ref={frame} className={`relative isolate overflow-hidden ${className}`}>
       <img
         ref={img}
         src={src}

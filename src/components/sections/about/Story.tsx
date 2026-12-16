@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
-import teamImg from '../../../assets/images/team.jpg'
+import teamImg from '../../../assets/images/divasprik-team-meeting.jpg'
 import { SectionHeading, g, t } from '../../common/SectionHeading'
 import { ScrollReveal } from '../../animations/ScrollReveal'
 import { gsap } from '../../../lib/animations'

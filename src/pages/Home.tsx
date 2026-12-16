@@ -5,14 +5,20 @@ import { services } from '../data/services'
 import { Hero } from '../components/sections/home/Hero'
 import { TrustStrip } from '../components/sections/home/TrustStrip'
 import { AboutIntro } from '../components/sections/home/AboutIntro'
+import { AiSolutions } from '../components/sections/home/AiSolutions'
 import { FloatingGallery } from '../components/sections/home/FloatingGallery'
-import { Solutions } from '../components/sections/home/Solutions'
-import { ProductShowcase } from '../components/sections/home/ProductShowcase'
+import { SoftwareSolutions } from '../components/sections/home/SoftwareSolutions'
+import { ImmersiveShowcase } from '../components/sections/home/ImmersiveShowcase'
+import { DigitalProducts } from '../components/sections/home/DigitalProducts'
 import { Innovation } from '../components/sections/home/Innovation'
-import { WhyDivasprik } from '../components/sections/home/WhyDivasprik'
-import { InsightsPreview } from '../components/sections/home/InsightsPreview'
-import { FinalCTA } from '../components/sections/shared/FinalCTA'
+import { WhyChoose } from '../components/sections/home/WhyChoose'
 
+/**
+ * Heading outline follows the approved SEO brief:
+ * H1 hero, H2 Who we are, then H2 AI Solutions (H3 dropdowns), H2 Software Solutions,
+ * H2 Our Digital Products, H2 Why Choose Divasprik?
+ * The gallery, immersive showcase and technology orbit are visual sections without headings.
+ */
 export default function Home() {
   const m = routeMeta.home
   return (
@@ -21,13 +27,13 @@ export default function Home() {
       <Hero />
       <TrustStrip />
       <AboutIntro />
+      <AiSolutions />
       <FloatingGallery />
-      <Solutions />
-      <ProductShowcase />
+      <SoftwareSolutions />
+      <ImmersiveShowcase />
+      <DigitalProducts />
       <Innovation />
-      <WhyDivasprik />
-      <InsightsPreview />
-      <FinalCTA />
+      <WhyChoose />
     </>
   )
 }

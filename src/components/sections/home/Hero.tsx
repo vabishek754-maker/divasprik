@@ -1,13 +1,14 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Button } from '../../common/Button'
-import { gsap, scrollToTarget } from '../../../lib/animations'
+import { gsap } from '../../../lib/animations'
+import { hero } from '../../../data/home'
 import { HERO_DELAY } from '../../../lib/intro'
 import { prefersReducedMotion } from '../../../hooks/useReducedMotion'
-import imgSphere from '../../../assets/images/showcase-sphere.jpg'
-import imgAutomation from '../../../assets/images/svc-automation.jpg'
-import imgApps from '../../../assets/images/svc-apps.jpg'
-import imgCloud from '../../../assets/images/svc-cloud.jpg'
+import imgSphere from '../../../assets/images/ai-glass-sphere-hero.jpg'
+import imgAutomation from '../../../assets/images/intelligent-automation.jpg'
+import imgApps from '../../../assets/images/custom-application-development.jpg'
+import imgCloud from '../../../assets/images/enterprise-cloud-solutions.jpg'
 
 const slides = [
   { label: 'Applied AI', src: imgSphere, pos: '60% 50%' },
@@ -96,18 +97,18 @@ export function Hero() {
         <p data-hero="item" className="text-[0.7rem] font-bold tracking-[0.24em] text-white uppercase sm:text-[0.75rem]">
           Divasprik · Intelligence Beyond
         </p>
-        <h1 id="hero-title" data-hero="item" className="t-display mt-6 max-w-[15ch] text-white lg:max-w-[19ch]">
-          Turning possibilities into <em className="serif-accent">intelligent realities.</em>
+        <h1 id="hero-title" data-hero="item" className="mt-6 max-w-[22ch] font-display text-[clamp(2.3rem,1.2rem+4vw,4.6rem)] leading-[1.02] font-semibold tracking-[-0.045em] text-white">
+          {hero.h1Strong} <span className="serif-accent">{hero.h1Light}</span>
         </h1>
-        <p data-hero="item" className="mt-6 max-w-xl text-[1.05rem] leading-relaxed text-white/90 sm:mt-8 sm:text-lg">
-          AI software, intelligent automation and cloud platforms, engineered end to end for businesses that want to lead.
+        <p data-hero="item" className="mt-6 max-w-2xl text-[1rem] leading-relaxed text-white/90 sm:mt-8 sm:text-[1.1rem]">
+          {hero.intro}
         </p>
-        <div data-hero="item" className="mt-9 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap sm:mt-10 sm:gap-4">
-          <Button size="lg" onClick={() => scrollToTarget('#solutions')} icon={<ArrowRight className="h-4 w-4" />}>
-            Explore Our Solutions
+        <div data-hero="item" className="mt-9 flex flex-col gap-3 min-[460px]:flex-row min-[460px]:flex-wrap sm:mt-10 sm:gap-4">
+          <Button size="lg" to={hero.primaryCta.to} icon={<ArrowRight className="h-4 w-4" />}>
+            {hero.primaryCta.label}
           </Button>
-          <Button size="lg" variant="light" to="/contact">
-            Start a project
+          <Button size="lg" variant="light" to={hero.secondaryCta.to}>
+            {hero.secondaryCta.label}
           </Button>
         </div>
       </div>

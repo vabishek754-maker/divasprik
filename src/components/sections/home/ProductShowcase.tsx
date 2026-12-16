@@ -4,7 +4,7 @@ import { ProductCarousel } from '../../carousel/ProductCarousel'
 import { SectionHeading, g, t } from '../../common/SectionHeading'
 import { Button } from '../../common/Button'
 import { ScrollReveal } from '../../animations/ScrollReveal'
-import appsImg from '../../../assets/images/svc-apps.jpg'
+import appsImg from '../../../assets/images/custom-application-development.jpg'
 
 /**
  * Shows genuine products in a carousel. While none are published, it shows an
