@@ -1,24 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { technologies } from '../../../data/services'
+import { siteImage } from '../../../data/siteImages'
 import { SectionHeading, g, t } from '../../common/SectionHeading'
 import { useReducedMotion } from '../../../hooks/useReducedMotion'
 import { EASE_LIQUID } from '../../../lib/animations'
-import imgAi from '../../../assets/images/ai-connected-services-globe-md.webp'
-import imgMl from '../../../assets/images/ai-software-engineering-md.webp'
-import imgAutomation from '../../../assets/images/workflow-automation-integrations-md.webp'
-import imgApps from '../../../assets/images/mobile-app-development-md.webp'
-import imgData from '../../../assets/images/business-software-technology-md.webp'
-import imgCloud from '../../../assets/images/secure-cloud-platform-md.webp'
 
-const techImages: Record<string, string> = {
-  ai: imgAi,
-  ml: imgMl,
-  automation: imgAutomation,
-  software: imgApps,
-  data: imgData,
-  cloud: imgCloud,
-}
+const techImages: Record<string, string> = Object.fromEntries(technologies.map((t) => [t.id, siteImage(`tech-${t.id}`).md]))
 
 /**
  * Image orbit: a round photo at the centre crossfades to the selected

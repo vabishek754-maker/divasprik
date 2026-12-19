@@ -1,0 +1,69 @@
+{
+  "items": [
+    {
+      "slug": "divkshetra-temple-management-software",
+      "title": "Divkshetra",
+      "category": "Business Software",
+      "url": "https://divkshetra.com/",
+      "client": "",
+      "year": "",
+      "summary": "A complete temple management platform that brings poojas, donations, accounts, festivals and devotee services into one system.",
+      "overview": "Divkshetra replaces registers, spreadsheets and separate apps with one connected system for temples, trusts and mutts.\n\nA pooja booked in the app creates the receipt, assigns the priest, deducts the materials and posts to the ledger, with no re-entry.",
+      "highlights": [
+        "26 connected modules, from seva booking to accounts and inventory",
+        "Works in Tamil, English, Hindi and Sanskrit",
+        "Counter billing that keeps working offline",
+        "Ready for UPI, WhatsApp and Tally",
+        "Cloud and on-premise options"
+      ],
+      "services": [
+        "Custom Application Development",
+        "Enterprise & Cloud Solutions"
+      ],
+      "technologies": [],
+      "cover": {
+        "src": "/uploads/divkshetra-home.webp",
+        "alt": "Divkshetra website home page with a temple dashboard preview"
+      },
+      "gallery": [
+        {
+          "src": "/uploads/divkshetra-features.webp",
+          "alt": "Divkshetra website section listing the platform's main features"
+        }
+      ],
+      "published": true
+    },
+    {
+      "slug": "divdc-digital-business-card",
+      "title": "DIVDC",
+      "category": "Digital Platform",
+      "url": "https://divdc.com/",
+      "client": "",
+      "year": "",
+      "summary": "A digital business card maker that lets professionals create, customise and share a card by link or QR code in minutes.",
+      "overview": "DIVDC replaces paper cards with one link and one QR code that can be updated at any time.\n\nPeople open the card in their phone browser and save the contact details with one tap. There is no app to install.",
+      "highlights": [
+        "12 ready-made templates",
+        "A personal web address and QR code for every card",
+        "Save-to-contact (.vcf) in one tap",
+        "Analytics that show how often a card is opened",
+        "Free plan available"
+      ],
+      "services": [
+        "Custom Application Development"
+      ],
+      "technologies": [],
+      "cover": {
+        "src": "/uploads/divdc-home.webp",
+        "alt": "DIVDC website home page with a live digital business card preview"
+      },
+      "gallery": [
+        {
+          "src": "/uploads/divdc-features.webp",
+          "alt": "DIVDC website section listing the card features"
+        }
+      ],
+      "published": true
+    }
+  ]
+}

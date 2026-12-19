@@ -1,9 +1,10 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { contentAdmin } from './scripts/admin-dev'
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [contentAdmin(), react(), tailwindcss()],
   // Used only by lazy pages: prepare them at startup, not on the first visit to the page.
   optimizeDeps: { include: ['react-hook-form', '@hookform/resolvers/zod', 'zod'] },
   build: {

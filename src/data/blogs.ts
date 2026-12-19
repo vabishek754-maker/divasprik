@@ -1,3 +1,4 @@
+import { content } from '../content/live'
 import { SHOW_SAMPLE_CONTENT } from '../lib/constants'
 
 /**
@@ -5,7 +6,7 @@ import { SHOW_SAMPLE_CONTENT } from '../lib/constants'
  * Strapi, WordPress REST and others) can be mapped straight onto `BlogPost`.
  * See `src/services/blogService.ts`, the only place pages read posts from.
  *
- * divasprik.com has not published any articles yet, so `publishedPosts` is empty.
+ * Articles are written in the admin panel (/admin) and saved in MySQL.
  */
 export type Block =
   | { type: 'p'; text: string }
@@ -13,6 +14,7 @@ export type Block =
   | { type: 'h3'; text: string; id: string }
   | { type: 'ul'; items: string[] }
   | { type: 'quote'; text: string }
+  | { type: 'img'; src: string; alt: string }
 
 export interface BlogPost {
   slug: string
@@ -32,7 +34,7 @@ export interface BlogPost {
   sample?: boolean
 }
 
-const publishedPosts: BlogPost[] = []
+const publishedPosts: BlogPost[] = [...content.posts]
 
 /** Example articles that preview the editorial layout. Hidden in production by default. */
 const samplePosts: BlogPost[] = [

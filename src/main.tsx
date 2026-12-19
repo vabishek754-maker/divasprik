@@ -4,9 +4,13 @@ import { BrowserRouter } from 'react-router-dom'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/inter-tight'
 import './styles/globals.css'
-import App from './App'
+import { loadContent } from './content/live'
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+
+// Content first: the app's modules read it as they load.
+await loadContent()
+const { default: App } = await import('./App')
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

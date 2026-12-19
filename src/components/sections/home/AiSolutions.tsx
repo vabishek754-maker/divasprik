@@ -3,9 +3,11 @@ import { ArrowRight, Plus } from 'lucide-react'
 import { aiSolutions } from '../../../data/home'
 import { SectionHeading } from '../../common/SectionHeading'
 import { Button } from '../../common/Button'
+import { siteImage } from '../../../data/siteImages'
 import { ScrollReveal } from '../../animations/ScrollReveal'
 import { ParallaxImage } from '../../animations/ParallaxImage'
-import img from '../../../assets/images/ai-software-engineering-hd.webp'
+
+const img = siteImage('home-ai')
 
 /** H2 with three H3 dropdowns (accordion). The first one starts open. */
 export function AiSolutions() {
@@ -70,11 +72,10 @@ export function AiSolutions() {
 
         <div className="lg:col-span-6 lg:sticky lg:top-28">
           <ParallaxImage
-            src={img}
-            alt="Robotic hand typing on a laptop in a data centre, representing AI-powered software engineering"
+            src={img.src}
+            alt={img.alt}
             depth={10}
             className="aspect-[4/3] w-full rounded-[2rem] shadow-[var(--shadow-lift)] lg:aspect-square"
-            imgClassName="object-[68%_50%]"
           />
         </div>
       </div>

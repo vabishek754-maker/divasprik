@@ -2,8 +2,10 @@ import { useLayoutEffect, useRef } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { gsap } from '../../../lib/animations'
 import { useReducedMotion } from '../../../hooks/useReducedMotion'
+import { siteImage } from '../../../data/siteImages'
 import { Button } from '../../common/Button'
-import showcase from '../../../assets/images/global-digital-solutions-hd.webp'
+
+const showcase = siteImage('home-showcase').src
 
 /**
  * Cinematic scroll moment: the section pins, a framed image expands from a

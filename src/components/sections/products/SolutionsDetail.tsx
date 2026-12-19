@@ -1,21 +1,11 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { services } from '../../../data/services'
+import { serviceImage } from '../../../data/siteImages'
 import { SectionHeading, g, t } from '../../common/SectionHeading'
 import { ServiceIcon } from '../../common/ServiceIcon'
 import { ScrollReveal } from '../../animations/ScrollReveal'
 import { ParallaxImage } from '../../animations/ParallaxImage'
-import imgAi from '../../../assets/images/ai-software-engineering-md.webp'
-import imgAutomation from '../../../assets/images/workflow-automation-integrations-md.webp'
-import imgApps from '../../../assets/images/mobile-app-development-md.webp'
-import imgCloud from '../../../assets/images/secure-cloud-platform-md.webp'
-
-const photos: Record<string, { src: string; alt: string }> = {
-  'ai-software-development': { src: imgAi, alt: 'Robotic hand typing on a laptop in a data centre' },
-  'ai-workflow-automation': { src: imgAutomation, alt: 'Messages flowing through a secure automated workflow into servers and dashboards' },
-  'custom-application-development': { src: imgApps, alt: 'Custom mobile app on a smartphone beside a laptop with its source code' },
-  'enterprise-cloud-solutions': { src: imgCloud, alt: 'Secure identity and key exchange between an application and a cloud platform' },
-}
 
 /** Detailed solution lines. The anchors match the old /services#… URLs. */
 export function SolutionsDetail() {
@@ -29,7 +19,9 @@ export function SolutionsDetail() {
           description="Every engagement is tailored. These are the solution lines our team designs, builds and supports for businesses in India and worldwide."
         />
         <div className="mt-16 space-y-6">
-          {services.map((s, i) => (
+          {services.map((s, i) => {
+            const pic = serviceImage(s.id)
+            return (
             <ScrollReveal key={s.id} variant="up">
               <article id={s.id} className="glass grid scroll-mt-28 gap-8 overflow-hidden rounded-[var(--radius-5xl)] p-7 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14">
                 <div className={`lg:col-span-6 ${i % 2 ? 'lg:order-2' : ''}`}>
@@ -48,8 +40,8 @@ export function SolutionsDetail() {
                   </Link>
                 </div>
                 <div className={`lg:col-span-6 ${i % 2 ? 'lg:order-1' : ''}`}>
-                  {photos[s.id] && (
-                    <ParallaxImage src={photos[s.id].src} alt={photos[s.id].alt} depth={6} reveal={false} className="mb-5 aspect-[16/9] w-full rounded-[2rem]" />
+                  {pic && (
+                    <ParallaxImage src={pic.md} alt={pic.alt} depth={6} reveal={false} className="mb-5 aspect-[16/9] w-full rounded-[2rem]" />
                   )}
                   <div className="bg-soft relative rounded-[2rem] p-7 sm:p-9">
                     <p className="t-eyebrow mb-4">What&rsquo;s included</p>
@@ -65,7 +57,8 @@ export function SolutionsDetail() {
                 </div>
               </article>
             </ScrollReveal>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

@@ -4,21 +4,14 @@ import { Button } from '../../common/Button'
 import { gsap } from '../../../lib/animations'
 import { hero } from '../../../data/home'
 import { HERO_DELAY } from '../../../lib/intro'
+import { siteImage } from '../../../data/siteImages'
 import { prefersReducedMotion } from '../../../hooks/useReducedMotion'
-import imgAi from '../../../assets/images/generative-ai-small-business-hd.webp'
-import imgAiMd from '../../../assets/images/generative-ai-small-business-md.webp'
-import imgAutomation from '../../../assets/images/ai-workflow-automation-laptop-hd.webp'
-import imgAutomationMd from '../../../assets/images/ai-workflow-automation-laptop-md.webp'
-import imgApps from '../../../assets/images/business-software-technology-hd.webp'
-import imgAppsMd from '../../../assets/images/business-software-technology-md.webp'
-import imgCloud from '../../../assets/images/cloud-enterprise-platform-hd.webp'
-import imgCloudMd from '../../../assets/images/cloud-enterprise-platform-md.webp'
 
 const slides = [
-  { label: 'Applied AI', src: imgAi, md: imgAiMd, pos: '50% 50%' },
-  { label: 'Intelligent Automation', src: imgAutomation, md: imgAutomationMd, pos: '50% 50%' },
-  { label: 'Custom Applications', src: imgApps, md: imgAppsMd, pos: '50% 50%' },
-  { label: 'Cloud & Enterprise', src: imgCloud, md: imgCloudMd, pos: '50% 50%' },
+  { label: 'Applied AI', img: siteImage('home-hero-ai') },
+  { label: 'Intelligent Automation', img: siteImage('home-hero-automation') },
+  { label: 'Custom Applications', img: siteImage('home-hero-apps') },
+  { label: 'Cloud & Enterprise', img: siteImage('home-hero-cloud') },
 ]
 const DURATION = 6000
 
@@ -85,8 +78,8 @@ export function Hero() {
               }}
             >
               <img
-                src={s.src}
-                srcSet={`${s.md} 1200w, ${s.src} 2560w`}
+                src={s.img.src}
+                srcSet={s.img.srcSet}
                 sizes="(min-width: 1024px) 100vw, 220vw"
                 alt=""
                 data-slide-img
@@ -94,7 +87,6 @@ export function Hero() {
                 decoding="async"
                 className="h-full w-full object-cover"
                 style={{
-                  objectPosition: s.pos,
                   transform: active ? 'scale(1)' : 'scale(1.14)',
                   transition: active ? `transform ${DURATION + 1400}ms cubic-bezier(0.22, 1, 0.36, 1)` : 'none',
                 }}

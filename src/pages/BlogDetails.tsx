@@ -4,7 +4,7 @@ import { Check, Clock, Link2 } from 'lucide-react'
 import { SEO } from '../seo/SEO'
 import { articleLd, breadcrumbLd } from '../seo/structuredData'
 import { formatDate, getPost, getRelatedPosts, getToc, readingTime } from '../services/blogService'
-import type { Block } from '../data/blogs'
+import { RenderBlock } from '../lib/blogText'
 import { Breadcrumbs } from '../components/common/Breadcrumbs'
 import { CoverArt } from '../components/common/CoverArt'
 import { LiquidBackground } from '../components/common/LiquidBackground'
@@ -15,27 +15,6 @@ import { SITE_URL } from '../lib/constants'
 import { scrollToTarget } from '../lib/animations'
 import { HERO_DELAY } from '../lib/intro'
 import NotFound from './NotFound'
-
-function RenderBlock({ b }: { b: Block }) {
-  switch (b.type) {
-    case 'h2':
-      return <h2 id={b.id}>{b.text}</h2>
-    case 'h3':
-      return <h3 id={b.id}>{b.text}</h3>
-    case 'ul':
-      return (
-        <ul>
-          {b.items.map((it, i) => (
-            <li key={i}>{it}</li>
-          ))}
-        </ul>
-      )
-    case 'quote':
-      return <blockquote>{b.text}</blockquote>
-    default:
-      return <p>{b.text}</p>
-  }
-}
 
 function ShareLinks({ url, title }: { url: string; title: string }) {
   const [copied, setCopied] = useState(false)

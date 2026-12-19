@@ -22,7 +22,7 @@ export const getRelatedPosts = (post: BlogPost, limit = 6): BlogPost[] => {
   return [...same, ...rest].slice(0, limit)
 }
 
-const blockText = (b: Block) => (b.type === 'ul' ? b.items.join(' ') : b.text)
+const blockText = (b: Block) => (b.type === 'ul' ? b.items.join(' ') : b.type === 'img' ? '' : b.text)
 
 export const readingTime = (post: BlogPost): number => {
   const words = post.content.map(blockText).join(' ').split(/\s+/).filter(Boolean).length

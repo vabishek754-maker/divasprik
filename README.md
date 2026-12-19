@@ -44,6 +44,8 @@ Requires **Node 20.19+** (developed on Node 24).
 | `/about` | Story, mission and vision, horizontal-scroll philosophy, expertise, animated approach timeline |
 | `/products` | Solutions detail (anchors match the old `/services#…` URLs), product carousel and filterable catalogue |
 | `/products/:slug` | Reusable product detail page (overview, problem, features, benefits, technical, screenshots, demo CTA) |
+| `/portfolio`, `/portfolio/:slug` | Projects, services, and a page per project |
+| `/admin` | Password-protected content editor (noindex) |
 | `/blogs` | Featured article, featured carousel, search, category filters, Load More |
 | `/blogs/:slug` | Article with TOC, breadcrumbs, sharing, related-articles carousel, Article JSON-LD |
 | `/contact` | Contact details, validated enquiry form, lightweight map |
@@ -73,6 +75,26 @@ Every fact on the site comes from the existing divasprik.com. **Nothing has been
 5. **Social profiles and working hours.** Add them to `COMPANY.social` and `COMPANY.hours`. They then flow into the footer, the contact page and `Organization.sameAs`.
 6. **Street address.** The map shows the Coimbatore city centre only. Update `COMPANY.location` if a full address should be published.
 7. **Images.** `src/assets/images/team.jpg` and `public/og-image.jpg` come from the current site. The logo mark is `src/assets/logo/divasprik-mark.png` (256 px). A higher-resolution or SVG logo would sharpen it on large displays.
+
+---
+
+## Admin panel
+
+`/admin` edits the portfolio, the blog and every content photo on the site. Everything is kept in MySQL (`database/schema.sql`), including uploaded images. The website reads it on each visit, so a change shows on the next refresh, with no rebuild.
+
+| Table | Holds |
+| --- | --- |
+| `projects` | Portfolio |
+| `articles` | Blogs |
+| `site_images` | Photos replaced under *Site images* |
+| `uploads`, `upload_parts` | Uploaded images |
+| `content_versions` | Stops two open admin windows overwriting each other |
+
+**On your computer:** start MySQL in XAMPP, put `ADMIN_PASSWORD` and the `MYSQL_*` values from `.env.example` in `.env.local`, run `npm run db:setup` once, then `npm run dev`. View the tables at `http://localhost/phpmyadmin` (Apache must be running too).
+
+**On the live site:** you need a MySQL database that the host can reach over the internet; XAMPP on your computer cannot be used. Set the same variables on Vercel, put that database's values in `.env.local` and run `npm run db:setup` once to create the tables. Use a database user that can only access this one database.
+
+If the database is down, visitors see the starting content in `src/content/*.json`. Drafts never leave the server. The login limit is per server instance, so use a long password. `src/data/siteImages.ts` lists the default photo for each place.
 
 ---
 

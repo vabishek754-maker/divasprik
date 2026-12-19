@@ -15,9 +15,12 @@ import Home from './pages/Home'
 const About = lazy(() => import('./pages/About'))
 const Products = lazy(() => import('./pages/Products'))
 const ProductDetails = lazy(() => import('./pages/ProductDetails'))
+const Portfolio = lazy(() => import('./pages/Portfolio'))
+const PortfolioDetails = lazy(() => import('./pages/PortfolioDetails'))
 const Blogs = lazy(() => import('./pages/Blogs'))
 const BlogDetails = lazy(() => import('./pages/BlogDetails'))
 const Contact = lazy(() => import('./pages/Contact'))
+const Admin = lazy(() => import('./admin/Admin'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 const PrivacyPolicy = lazy(() => import('./pages/Legal').then((m) => ({ default: m.PrivacyPolicy })))
 const Terms = lazy(() => import('./pages/Legal').then((m) => ({ default: m.Terms })))
@@ -53,6 +56,17 @@ export default function App() {
     else window.scrollTo(0, 0)
   }
 
+  // The admin panel is a separate tool: no site navigation, loader or smooth scrolling.
+  if (/^\/admin\/?$/.test(location.pathname)) {
+    return (
+      <PageErrorBoundary>
+        <Suspense fallback={<PageFallback />}>
+          <Admin />
+        </Suspense>
+      </PageErrorBoundary>
+    )
+  }
+
   return (
     <>
       <SmoothScroll />
@@ -68,6 +82,8 @@ export default function App() {
                 <Route path="/about" element={<About />} />
                 <Route path="/products" element={<Products />} />
                 <Route path="/products/:slug" element={<ProductDetails />} />
+                <Route path="/portfolio" element={<Portfolio />} />
+                <Route path="/portfolio/:slug" element={<PortfolioDetails />} />
                 <Route path="/blogs" element={<Blogs />} />
                 <Route path="/blogs/:slug" element={<BlogDetails />} />
                 <Route path="/contact" element={<Contact />} />

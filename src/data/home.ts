@@ -15,8 +15,7 @@ export const HOME_LINKS = {
   products: '/products',
   contact: '/contact',
   services: '/products#solutions',
-  /** TODO: there is no portfolio page yet. Point this at it once it exists. */
-  portfolio: '/products',
+  portfolio: '/portfolio',
 }
 
 export const hero = {

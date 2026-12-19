@@ -3,7 +3,7 @@ import { SEO } from '../seo/SEO'
 import { routeMeta } from '../seo/routeMeta'
 import { breadcrumbLd, organizationLd } from '../seo/structuredData'
 import { PageHero } from '../components/sections/shared/PageHero'
-import heroImg from '../assets/images/ai-workflow-automation-laptop-hd.webp'
+import { siteImage } from '../data/siteImages'
 import { Button } from '../components/common/Button'
 import { Story } from '../components/sections/about/Story'
 import { MissionVision } from '../components/sections/about/MissionVision'
@@ -32,7 +32,7 @@ export default function About() {
         ]}
         description="Divasprik is an AI enterprise solutions company. We combine applied artificial intelligence with dependable software engineering to help businesses automate, modernise and grow."
         visual={
-          <img src={heroImg} alt="" fetchPriority="high" className="h-full w-full rounded-[2rem] object-cover shadow-[var(--shadow-lift)]" />
+          <img src={siteImage('about-hero').src} alt="" fetchPriority="high" className="h-full w-full rounded-[2rem] object-cover shadow-[var(--shadow-lift)]" />
         }
       >
         <Button to="/contact" magnetic icon={<ArrowRight className="h-4 w-4" />}>

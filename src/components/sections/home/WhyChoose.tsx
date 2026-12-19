@@ -2,10 +2,10 @@ import { ArrowRight, Globe2, Layers, Sparkles, type LucideIcon } from 'lucide-re
 import { whyChoose } from '../../../data/home'
 import { SectionHeading } from '../../common/SectionHeading'
 import { Button } from '../../common/Button'
+import { siteImage } from '../../../data/siteImages'
 import { ScrollReveal } from '../../animations/ScrollReveal'
-import img from '../../../assets/images/ai-connected-services-globe-hd.webp'
-import imgMd from '../../../assets/images/ai-connected-services-globe-md.webp'
 
+const img = siteImage('home-why')
 const icons: LucideIcon[] = [Sparkles, Layers, Globe2]
 
 export function WhyChoose() {
@@ -16,12 +16,10 @@ export function WhyChoose() {
           <ScrollReveal variant="scale">
             {/* Shown whole (no crop or parallax zoom) because the picture contains text */}
             <img
-              src={img}
-              srcSet={`${imgMd} 1200w, ${img} 2560w`}
+              src={img.src}
+              srcSet={img.srcSet}
               sizes="(min-width: 1024px) 46vw, 92vw"
-              alt="AI globe above a tablet, connecting automation, analytics, security, cloud and document services"
-              width={2560}
-              height={1707}
+              alt={img.alt}
               loading="lazy"
               decoding="async"
               className="h-auto w-full rounded-[2rem] shadow-[var(--shadow-lift)]"

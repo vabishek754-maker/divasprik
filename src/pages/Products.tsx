@@ -4,7 +4,7 @@ import { routeMeta } from '../seo/routeMeta'
 import { breadcrumbLd, serviceListLd } from '../seo/structuredData'
 import { services } from '../data/services'
 import { PageHero } from '../components/sections/shared/PageHero'
-import heroImg from '../assets/images/cloud-enterprise-platform-hd.webp'
+import { siteImage } from '../data/siteImages'
 import { Button } from '../components/common/Button'
 import { ProductCatalogue } from '../components/sections/products/ProductCatalogue'
 import { SolutionsDetail } from '../components/sections/products/SolutionsDetail'
@@ -26,7 +26,7 @@ export default function Products() {
         eyebrow="Products & solutions"
         title={[{ text: 'Intelligent Products.' }, { text: 'Real Business Impact.', className: 'text-gradient' }]}
         description="Discover technology designed to simplify operations, unlock new capabilities, and accelerate business growth."
-        visual={<img src={heroImg} alt="" fetchPriority="high" className="h-full w-full rounded-[2rem] object-cover shadow-[var(--shadow-lift)]" />}
+        visual={<img src={siteImage('products-hero').src} alt="" fetchPriority="high" className="h-full w-full rounded-[2rem] object-cover shadow-[var(--shadow-lift)]" />}
       >
         <div className="flex flex-wrap gap-3">
           <Button onClick={() => scrollToTarget('#solutions')} icon={<ArrowDown className="h-4 w-4" />}>

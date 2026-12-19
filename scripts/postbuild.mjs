@@ -32,9 +32,8 @@ try {
   const { routeMeta, legacyRedirects } = await vite.ssrLoadModule('/src/seo/routeMeta.ts')
   const { SITE_URL, COMPANY } = await vite.ssrLoadModule('/src/lib/constants.ts')
   const { products } = await vite.ssrLoadModule('/src/data/products.ts')
-  const { allPosts } = await vite.ssrLoadModule('/src/data/blogs.ts')
+  const { esc, withHead } = await vite.ssrLoadModule('/server/head.ts')
 
-  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   const abs = (p) => (p.startsWith('http') ? p : `${SITE_URL}${p}`)
 
   const orgLd = {
@@ -65,47 +64,14 @@ try {
       priority: 0.7,
     })
   }
-  for (const post of allPosts) {
-    routes.push({
-      path: `/blogs/${post.slug}`,
-      title: `${post.title} | Divasprik Blog`,
-      description: post.excerpt,
-      image: post.cover,
-      type: 'article',
-      noindex: !!post.sample,
-      sitemap: !post.sample,
-      changefreq: 'monthly',
-      priority: 0.6,
-      lastmod: post.updated || post.date,
-    })
-  }
+  // Projects and articles are in the database: api/page.ts serves their pages and
+  // api/sitemap.ts lists them, so they are current without a new build.
 
   const template = await readFile(join(dist, 'index.html'), 'utf8')
   if (!template.includes('<!--seo:start-->')) throw new Error('SEO markers missing from dist/index.html')
 
-  const headFor = (r) => {
-    const url = abs(r.path === '/' ? '/' : r.path)
-    const img = abs(r.image || '/og-image.jpg')
-    const tags = [
-      `<title data-prerender>${esc(r.title)}</title>`,
-      `<meta data-prerender name="description" content="${esc(r.description)}" />`,
-      `<link data-prerender rel="canonical" href="${esc(url)}" />`,
-      r.noindex ? `<meta data-prerender name="robots" content="noindex, follow" />` : '',
-      `<meta data-prerender property="og:type" content="${r.type || 'website'}" />`,
-      `<meta data-prerender property="og:site_name" content="Divasprik" />`,
-      `<meta data-prerender property="og:title" content="${esc(r.title)}" />`,
-      `<meta data-prerender property="og:description" content="${esc(r.description)}" />`,
-      `<meta data-prerender property="og:url" content="${esc(url)}" />`,
-      `<meta data-prerender property="og:image" content="${esc(img)}" />`,
-      `<meta data-prerender name="twitter:card" content="summary_large_image" />`,
-      `<meta data-prerender name="twitter:title" content="${esc(r.title)}" />`,
-      `<meta data-prerender name="twitter:description" content="${esc(r.description)}" />`,
-      `<meta data-prerender name="twitter:image" content="${esc(img)}" />`,
-      `<script data-prerender type="application/ld+json">${JSON.stringify(orgLd).replace(/</g, '\\u003c')}</script>`,
-    ]
-    return `<!--seo:start-->\n    ${tags.filter(Boolean).join('\n    ')}\n    <!--seo:end-->`
-  }
-  const render = (r) => template.replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, headFor(r))
+  const orgTag = `<script data-prerender type="application/ld+json">${JSON.stringify(orgLd).replace(/</g, '\\u003c')}</script>`
+  const render = (r) => withHead(template, r, SITE_URL, orgTag)
 
   for (const r of routes) {
     const out = r.path === '/' ? join(dist, 'index.html') : join(dist, r.path.replace(/^\//, ''), 'index.html')
@@ -137,7 +103,7 @@ try {
   )
 
   // robots.txt
-  await writeFile(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`)
+  await writeFile(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: ${SITE_URL}/sitemap.xml\nSitemap: ${SITE_URL}/sitemap-content.xml\n`)
 
   // Netlify-style redirects (Cloudflare Pages reads this file too). Vercel uses vercel.json.
   const redirects = legacyRedirects.map((r) => `${r.from}  ${r.to.split('#')[0]}  301`)

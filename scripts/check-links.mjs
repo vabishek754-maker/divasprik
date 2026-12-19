@@ -19,7 +19,7 @@ async function walk(d) {
 }
 await walk(root)
 
-const routes = [/^\/$/, /^\/about$/, /^\/products$/, /^\/products\/[\w-]+$/, /^\/blogs$/, /^\/blogs\/[\w-]+$/, /^\/contact$/, /^\/privacy-policy$/, /^\/terms$/]
+const routes = [/^\/$/, /^\/about$/, /^\/products$/, /^\/products\/[\w-]+$/, /^\/portfolio$/, /^\/portfolio\/[\w-]+$/, /^\/blogs$/, /^\/blogs\/[\w-]+$/, /^\/contact$/, /^\/privacy-policy$/, /^\/terms$/]
 const sources = await Promise.all(files.map(async (f) => ({ f, s: await readFile(f, 'utf8') })))
 const ids = new Set()
 for (const { s } of sources) {

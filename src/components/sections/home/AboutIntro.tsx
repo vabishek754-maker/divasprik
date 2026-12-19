@@ -1,9 +1,11 @@
 import { ArrowRight } from 'lucide-react'
 import { Button } from '../../common/Button'
 import { TextReveal } from '../../animations/TextReveal'
+import { siteImage } from '../../../data/siteImages'
 import { ScrollReveal } from '../../animations/ScrollReveal'
 import { ParallaxImage } from '../../animations/ParallaxImage'
-import teamImg from '../../../assets/images/divasprik-team-meeting.jpg'
+
+const team = siteImage('home-about')
 
 export function AboutIntro() {
   return (
@@ -51,8 +53,8 @@ export function AboutIntro() {
 
         <div className="relative mx-auto w-full max-w-md lg:col-span-5">
           <ParallaxImage
-            src={teamImg}
-            alt="The Divasprik team reviewing an analytics dashboard together"
+            src={team.src}
+            alt={team.alt}
             depth={10}
             className="mx-auto aspect-[4/5] w-full max-w-md rounded-[2rem] shadow-[var(--shadow-lift)]"
             imgClassName="object-[30%_50%]"

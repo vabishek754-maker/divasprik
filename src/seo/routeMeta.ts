@@ -39,6 +39,14 @@ export const routeMeta: Record<string, RouteMeta> = {
     changefreq: 'weekly',
     priority: 0.9,
   },
+  portfolio: {
+    path: '/portfolio',
+    title: 'Portfolio: Websites & Software Projects | Divasprik',
+    description:
+      'See websites and software platforms designed, built and launched by Divasprik, including Divkshetra temple management software and DIVDC digital business cards.',
+    changefreq: 'weekly',
+    priority: 0.9,
+  },
   blogs: {
     path: '/blogs',
     title: 'AI & Technology Insights | Divasprik Blog',
@@ -55,6 +63,7 @@ export const routeMeta: Record<string, RouteMeta> = {
     changefreq: 'yearly',
     priority: 0.8,
   },
+  admin: { path: '/admin', title: 'Admin | Divasprik', description: 'Divasprik website administration.', noindex: true },
   privacy: {
     path: '/privacy-policy',
     title: 'Privacy Policy | Divasprik',

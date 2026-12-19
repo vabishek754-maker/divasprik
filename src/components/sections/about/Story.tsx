@@ -1,9 +1,11 @@
 import { useLayoutEffect, useRef } from 'react'
-import teamImg from '../../../assets/images/divasprik-team-meeting.jpg'
 import { SectionHeading, g, t } from '../../common/SectionHeading'
+import { siteImage } from '../../../data/siteImages'
 import { ScrollReveal } from '../../animations/ScrollReveal'
 import { gsap } from '../../../lib/animations'
 import { prefersReducedMotion } from '../../../hooks/useReducedMotion'
+
+const team = siteImage('about-story')
 
 const pillars = [
   {
@@ -72,11 +74,9 @@ export function Story() {
           <div className="lg:col-span-7">
             <div ref={imgWrap} className="relative aspect-[4/3] overflow-hidden rounded-[2.5rem] shadow-[var(--shadow-lift)]">
               <img
-                src={teamImg}
-                alt="A team in a meeting room reviewing a performance dashboard together"
+                src={team.src}
+                alt={team.alt}
                 loading="lazy"
-                width={1408}
-                height={1008}
                 className="h-full w-full object-cover"
               />
             </div>

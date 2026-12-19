@@ -1,16 +1,12 @@
 import { softwareSolutions } from '../../../data/home'
 import { SectionHeading } from '../../common/SectionHeading'
 import { LiquidCard } from '../../common/LiquidCard'
+import { siteImage } from '../../../data/siteImages'
 import { ScrollReveal } from '../../animations/ScrollReveal'
 import { ParallaxImage } from '../../animations/ParallaxImage'
-import banner from '../../../assets/images/business-software-technology-hd.webp'
-import imgApps from '../../../assets/images/mobile-app-development-md.webp'
-import imgCloud from '../../../assets/images/cloud-enterprise-platform-md.webp'
 
-const images = [
-  { src: imgApps, alt: 'Smartphone running a custom mobile app beside a laptop with its source code' },
-  { src: imgCloud, alt: 'Cloud platform connecting business screens, servers and teams' },
-]
+const banner = siteImage('home-software')
+const images = [siteImage('home-software-apps'), siteImage('home-software-cloud')]
 
 export function SoftwareSolutions() {
   return (
@@ -24,8 +20,8 @@ export function SoftwareSolutions() {
         </div>
 
         <ParallaxImage
-          src={banner}
-          alt="Business professional presenting connected software, analytics and automation icons"
+          src={banner.src}
+          alt={banner.alt}
           depth={12}
           className="mt-12 aspect-[16/9] w-full rounded-[2rem] sm:aspect-[21/9]"
         />
@@ -34,7 +30,7 @@ export function SoftwareSolutions() {
           {softwareSolutions.items.map((item, i) => (
             <div key={item.title} data-reveal-item>
               <LiquidCard as="article" className="flex h-full flex-col p-3 xl:flex-row xl:items-stretch">
-                <ParallaxImage src={images[i].src} alt={images[i].alt} depth={8} reveal={false} className="aspect-[16/10] shrink-0 rounded-[1.6rem] xl:aspect-auto xl:min-h-[16rem] xl:w-[42%]" />
+                <ParallaxImage src={images[i].md} alt={images[i].alt} depth={8} reveal={false} className="aspect-[16/10] shrink-0 rounded-[1.6rem] xl:aspect-auto xl:min-h-[16rem] xl:w-[42%]" />
                 <div className="flex flex-1 flex-col justify-center px-4 py-6 sm:px-6 xl:px-7">
                   <span className="text-sm font-bold text-magenta tabular-nums">0{i + 1}</span>
                   <h3 className="t-h3 mt-2">{item.title}</h3>
