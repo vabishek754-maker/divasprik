@@ -6,6 +6,7 @@ import { SectionHeading } from '../../common/SectionHeading'
 import { Button } from '../../common/Button'
 import { ContactPopup } from '../../common/ContactPopup'
 import { ScrollReveal } from '../../animations/ScrollReveal'
+import { ProductArt, hasProductArt } from './ProductArt'
 
 const icons: Record<ProductIcon, LucideIcon> = {
   card: Contact,
@@ -39,16 +40,32 @@ function ProductButton({ link, primary }: { link: ProductLink; primary: boolean 
 function ProductCard({ p, dev = false }: { p: HomeProduct; dev?: boolean }) {
   const Icon = icons[p.icon]
   return (
-    <article className="group flex h-full flex-col rounded-[1.75rem] border border-line bg-white p-7 transition-[box-shadow,border-color] duration-500 hover:border-magenta/40 hover:shadow-[var(--shadow-lift)] sm:p-8">
-      <div className="flex items-start justify-between gap-4">
-        <span className={`inline-flex h-14 w-14 items-center justify-center rounded-2xl ${dev ? 'bg-lavender text-violet' : 'bg-magenta text-white'}`}>
-          <Icon className="h-6 w-6" strokeWidth={1.8} aria-hidden />
-        </span>
-        <span className={`rounded-full px-3 py-1 text-[0.68rem] font-bold tracking-[0.14em] uppercase ${dev ? 'bg-lavender text-violet' : 'bg-blush text-magenta'}`}>
+    <article className="group flex h-full flex-col rounded-[1.75rem] border border-line bg-white p-4 transition-[box-shadow,border-color] duration-500 hover:border-magenta/40 hover:shadow-[var(--shadow-lift)] sm:p-5">
+      {/* Brand panel: the product logo, else a brand illustration, else its icon */}
+      <div className="relative flex h-40 items-center justify-center overflow-hidden rounded-[1.35rem] border border-line bg-milk sm:h-44" style={{ backgroundColor: p.logoBg }}>
+        {p.logo ? (
+          <img
+            src={p.logo}
+            alt={`${p.name} logo`}
+            loading="lazy"
+            decoding="async"
+            className={`${p.logoBg ? 'h-full w-full' : 'max-h-[80%] max-w-[72%]'} object-contain transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.05]`}
+          />
+        ) : hasProductArt(p.icon) ? (
+          <div className="mt-7 h-[68%] w-[62%] sm:mt-0 sm:h-[78%] transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:-translate-y-1 group-hover:scale-[1.04]">
+            <ProductArt icon={p.icon} />
+          </div>
+        ) : (
+          <span className={`inline-flex h-20 w-20 items-center justify-center rounded-[1.4rem] transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.05] ${dev ? 'bg-violet text-white' : 'bg-magenta text-white'}`}>
+            <Icon className="h-9 w-9" strokeWidth={1.6} aria-hidden />
+          </span>
+        )}
+        <span className={`absolute top-3.5 right-3.5 rounded-full px-3 py-1 text-[0.66rem] font-bold tracking-[0.14em] uppercase ${dev ? 'bg-lavender text-violet' : 'bg-white text-magenta shadow-[var(--shadow-soft)]'}`}>
           {dev ? 'In development' : 'Live'}
         </span>
       </div>
-      <h4 className="mt-6 font-display text-[1.3rem] leading-snug font-semibold tracking-[-0.025em] text-ink">{p.name}</h4>
+      <div className="flex flex-1 flex-col px-3 pt-6 pb-3 sm:px-4">
+      <h4 className="font-display text-[1.3rem] leading-snug font-semibold tracking-[-0.025em] text-ink">{p.name}</h4>
       <p className="mt-3 leading-relaxed text-muted">{p.body}</p>
       {p.links.length > 0 && (
         <div className="mt-auto flex flex-wrap gap-3 pt-7">
@@ -57,6 +74,7 @@ function ProductCard({ p, dev = false }: { p: HomeProduct; dev?: boolean }) {
           ))}
         </div>
       )}
+      </div>
     </article>
   )
 }

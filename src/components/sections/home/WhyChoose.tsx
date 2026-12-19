@@ -3,8 +3,8 @@ import { whyChoose } from '../../../data/home'
 import { SectionHeading } from '../../common/SectionHeading'
 import { Button } from '../../common/Button'
 import { ScrollReveal } from '../../animations/ScrollReveal'
-import { ParallaxImage } from '../../animations/ParallaxImage'
-import img from '../../../assets/images/ai-first-innovation.jpg'
+import img from '../../../assets/images/ai-connected-services-globe-hd.webp'
+import imgMd from '../../../assets/images/ai-connected-services-globe-md.webp'
 
 const icons: LucideIcon[] = [Sparkles, Layers, Globe2]
 
@@ -13,12 +13,20 @@ export function WhyChoose() {
     <section aria-labelledby="why-title" className="relative bg-white py-24 sm:py-32">
       <div className="container-x grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-6">
-          <ParallaxImage
-            src={img}
-            alt="Translucent glass ribbons woven together with violet light, representing AI-first innovation"
-            depth={10}
-            className="aspect-[4/3] w-full rounded-[2rem] shadow-[var(--shadow-lift)] lg:aspect-[4/5]"
-          />
+          <ScrollReveal variant="scale">
+            {/* Shown whole (no crop or parallax zoom) because the picture contains text */}
+            <img
+              src={img}
+              srcSet={`${imgMd} 1200w, ${img} 2560w`}
+              sizes="(min-width: 1024px) 46vw, 92vw"
+              alt="AI globe above a tablet, connecting automation, analytics, security, cloud and document services"
+              width={2560}
+              height={1707}
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-full rounded-[2rem] shadow-[var(--shadow-lift)]"
+            />
+          </ScrollReveal>
         </div>
 
         <div className="lg:col-span-6">

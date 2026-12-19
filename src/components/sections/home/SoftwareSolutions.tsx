@@ -3,13 +3,13 @@ import { SectionHeading } from '../../common/SectionHeading'
 import { LiquidCard } from '../../common/LiquidCard'
 import { ScrollReveal } from '../../animations/ScrollReveal'
 import { ParallaxImage } from '../../animations/ParallaxImage'
-import banner from '../../../assets/images/ai-business-software-solutions.jpg'
-import imgApps from '../../../assets/images/custom-application-development.jpg'
-import imgCloud from '../../../assets/images/enterprise-cloud-solutions.jpg'
+import banner from '../../../assets/images/business-software-technology-hd.webp'
+import imgApps from '../../../assets/images/mobile-app-development-md.webp'
+import imgCloud from '../../../assets/images/cloud-enterprise-platform-md.webp'
 
 const images = [
-  { src: imgApps, alt: 'Hand holding a smartphone running a custom application' },
-  { src: imgCloud, alt: 'Glass cubes in the clouds representing enterprise cloud systems' },
+  { src: imgApps, alt: 'Smartphone running a custom mobile app beside a laptop with its source code' },
+  { src: imgCloud, alt: 'Cloud platform connecting business screens, servers and teams' },
 ]
 
 export function SoftwareSolutions() {
@@ -25,7 +25,7 @@ export function SoftwareSolutions() {
 
         <ParallaxImage
           src={banner}
-          alt="Floating glass application windows and cloud blocks connected by magenta light"
+          alt="Business professional presenting connected software, analytics and automation icons"
           depth={12}
           className="mt-12 aspect-[16/9] w-full rounded-[2rem] sm:aspect-[21/9]"
         />

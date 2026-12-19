@@ -18,7 +18,16 @@ import { fileURLToPath } from 'node:url'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
 
-const vite = await createServer({ root, logLevel: 'error', server: { middlewareMode: true, hmr: false }, appType: 'custom' })
+// Own cache folder and no dependency pre-bundling: sharing node_modules/.vite would
+// wipe the cache of a running `npm run dev` and leave its lazy pages blank.
+const vite = await createServer({
+  root,
+  cacheDir: join(root, 'node_modules/.vite-postbuild'),
+  optimizeDeps: { noDiscovery: true },
+  logLevel: 'error',
+  server: { middlewareMode: true, hmr: false },
+  appType: 'custom',
+})
 try {
   const { routeMeta, legacyRedirects } = await vite.ssrLoadModule('/src/seo/routeMeta.ts')
   const { SITE_URL, COMPANY } = await vite.ssrLoadModule('/src/lib/constants.ts')

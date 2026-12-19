@@ -1,11 +1,15 @@
 import { useLayoutEffect, useRef, type PointerEvent } from 'react'
 import { gsap } from '../../../lib/animations'
 import { prefersReducedMotion } from '../../../hooks/useReducedMotion'
-import imgSphere from '../../../assets/images/ai-glass-sphere-hero.jpg'
-import imgAi from '../../../assets/images/ai-software-development.jpg'
-import imgAutomation from '../../../assets/images/intelligent-automation.jpg'
-import imgApps from '../../../assets/images/custom-application-development.jpg'
-import imgCloud from '../../../assets/images/enterprise-cloud-solutions.jpg'
+import imgRobot from '../../../assets/images/ai-software-engineering-md.webp'
+import imgFlow from '../../../assets/images/workflow-automation-integrations-md.webp'
+import imgApps from '../../../assets/images/mobile-app-development-md.webp'
+import imgSecure from '../../../assets/images/secure-cloud-platform-md.webp'
+import imgGlobal from '../../../assets/images/global-digital-solutions-md.webp'
+import imgGlobe from '../../../assets/images/ai-connected-services-globe-md.webp'
+import imgDash from '../../../assets/images/ai-workflow-automation-laptop-md.webp'
+import imgHands from '../../../assets/images/business-software-technology-md.webp'
+import imgPlatform from '../../../assets/images/cloud-enterprise-platform-md.webp'
 import imgTeam from '../../../assets/images/divasprik-team-meeting.jpg'
 
 /**
@@ -14,22 +18,22 @@ import imgTeam from '../../../assets/images/divasprik-team-meeting.jpg'
  * translateZ and the scroll parallax speed, so near cards move more.
  */
 const cards = [
-  { src: imgSphere, label: 'Applied AI', cls: 'left-[18%] top-[16%] w-[64%] aspect-[16/10] sm:left-[26%] sm:w-[48%]', depth: 60, float: '0s', rot: -4 },
-  { src: imgAi, label: 'AI Software', cls: 'left-[5%] top-[4%] w-[30%] aspect-[4/5] sm:left-[4%] sm:w-[22%]', depth: 140, float: '-2s', rot: -10 },
-  { src: imgCloud, label: 'Cloud', cls: 'right-[5%] top-[2%] w-[27%] aspect-[4/5] sm:right-[5%] sm:w-[19%]', depth: 110, float: '-4s', rot: 9 },
+  { src: imgHands, label: 'Business Software', cls: 'left-[18%] top-[16%] w-[64%] aspect-[16/10] sm:left-[26%] sm:w-[48%]', depth: 60, float: '0s', rot: -4 },
+  { src: imgRobot, label: 'AI Software', cls: 'left-[5%] top-[4%] w-[30%] aspect-[4/5] sm:left-[4%] sm:w-[22%]', depth: 140, float: '-2s', rot: -10 },
+  { src: imgPlatform, label: 'Cloud', cls: 'right-[5%] top-[2%] w-[27%] aspect-[4/5] sm:right-[5%] sm:w-[19%]', depth: 110, float: '-4s', rot: 9 },
   { src: imgApps, label: 'Applications', cls: 'left-[4%] bottom-[2%] w-[30%] aspect-[4/5] sm:left-[13%] sm:w-[17%]', depth: 180, float: '-6s', rot: 7 },
-  { src: imgAutomation, label: 'Automation', cls: 'right-[2%] bottom-[4%] w-[34%] aspect-[4/5] sm:right-[14%] sm:w-[20%]', depth: 160, float: '-3s', rot: -8 },
+  { src: imgFlow, label: 'Automation', cls: 'right-[2%] bottom-[4%] w-[34%] aspect-[4/5] sm:right-[14%] sm:w-[20%]', depth: 160, float: '-3s', rot: -8 },
 ]
 
-const railA = [imgSphere, imgAi, imgCloud, imgTeam, imgApps, imgAutomation]
-const railB = [imgAutomation, imgTeam, imgApps, imgSphere, imgCloud, imgAi]
+const railA = [imgGlobal, imgDash, imgSecure, imgTeam, imgApps, imgGlobe]
+const railB = [imgFlow, imgPlatform, imgRobot, imgHands, imgGlobal, imgDash]
 
 function Rail({ images, dir }: { images: string[]; dir: 1 | -1 }) {
   return (
     <div data-rail={dir} className="flex w-max gap-4 sm:gap-6" style={{ transform: `translateX(${dir === 1 ? '-25%' : '0%'})` }}>
       {[...images, ...images].map((src, i) => (
         <div key={i} className="relative h-40 w-64 shrink-0 overflow-hidden rounded-2xl sm:h-56 sm:w-[22rem] lg:h-64 lg:w-[26rem]">
-          <img src={src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+          <img src={src} alt="" decoding="async" className="h-full w-full object-cover" />
         </div>
       ))}
     </div>
@@ -102,7 +106,7 @@ export function FloatingGallery() {
                 <div data-card style={{ transform: `translateZ(${c.depth}px) rotate(${c.rot}deg)`, transformStyle: 'preserve-3d' }} className="h-full w-full">
                   <div className="h-full w-full animate-float" style={{ animationDelay: c.float, animationDuration: `${7 + c.depth / 40}s` }}>
                     <figure className="relative h-full w-full overflow-hidden rounded-2xl border border-white/15 shadow-[0_40px_80px_-30px_rgb(0_0_0_/_0.7)] sm:rounded-3xl">
-                      <img src={c.src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                      <img src={c.src} alt="" decoding="async" className="h-full w-full object-cover" />
                       <figcaption className="absolute bottom-2 left-2 rounded-full bg-white px-2.5 py-1 text-[0.6rem] font-bold tracking-wide text-ink sm:bottom-3 sm:left-3 sm:px-3 sm:text-xs">
                         {c.label}
                       </figcaption>

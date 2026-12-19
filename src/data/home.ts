@@ -1,3 +1,8 @@
+import divdcLogo from '../assets/images/products/divdc-digital-business-card-logo.webp'
+import divwaLogo from '../assets/images/products/divwa-whatsapp-agent-logo.webp'
+import templeLogo from '../assets/images/products/divkshetra-temple-management-logo.webp'
+import ebookLogo from '../assets/images/products/ebook-ai-agent-logo.webp'
+
 /**
  * Home page content (approved SEO copy). Edit wording and links here;
  * the home sections read everything from this file.
@@ -69,6 +74,10 @@ export interface ProductLink {
 export interface HomeProduct {
   name: string
   icon: ProductIcon
+  /** Product logo; products without one show their icon instead */
+  logo?: string
+  /** Panel colour for logos drawn on their own background */
+  logoBg?: string
   body: string
   links: ProductLink[]
 }
@@ -82,6 +91,7 @@ export const digitalProducts = {
     {
       name: 'DIVDC: Digital Business Card',
       icon: 'card',
+      logo: divdcLogo,
       body: 'A smart digital business card platform that allows individuals and businesses to create, manage, and share their professional identities digitally. Make professional networking easier while keeping your contact information accessible and shareable.',
       links: [
         { label: 'Get Free Digital Card', href: 'https://divdc.com/signup' },
@@ -91,6 +101,7 @@ export const digitalProducts = {
     {
       name: 'DIVWA WhatsApp Agent',
       icon: 'whatsapp',
+      logo: divwaLogo,
       body: 'A WhatsApp-based customer relationship management platform designed to centralize customer conversations and business communication. Manage customer interactions, organize communication, and streamline WhatsApp marketing activities through a unified platform.',
       links: [
         { label: 'Free Trial', href: null }, // TODO: registration page URL
@@ -100,6 +111,7 @@ export const digitalProducts = {
     {
       name: 'E-Book AI Agent',
       icon: 'book',
+      logo: ebookLogo,
       body: 'An AI-powered e-book generation platform that automates the book creation process. Generate complete, structured book content through an intelligent workflow, simplifying content development and reducing manual writing effort.',
       links: [
         { label: 'Free Trial', href: null }, // TODO: registration page URL
@@ -107,10 +119,15 @@ export const digitalProducts = {
       ],
     },
     {
-      name: 'Temple Management Software',
+      name: 'Divkshetra: Temple Management Software',
       icon: 'temple',
+      logo: templeLogo,
+      logoBg: '#022626',
       body: 'A comprehensive digital solution for temple administration. Manage seva bookings, devotee information, online payments, registrations, and administrative operations through an integrated platform designed to simplify temple management.',
-      links: [{ label: 'Know More', href: null }], // TODO: product homepage URL
+      links: [
+        { label: 'Book a Free Demo', href: 'https://divkshetra.com/contact/#demo' },
+        { label: 'Know More', href: 'https://divkshetra.com/' },
+      ],
     },
   ] satisfies HomeProduct[],
   devTitle: 'Products Under Development',

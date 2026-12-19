@@ -4,6 +4,8 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // Used only by lazy pages: prepare them at startup, not on the first visit to the page.
+  optimizeDeps: { include: ['react-hook-form', '@hookform/resolvers/zod', 'zod'] },
   build: {
     target: 'es2022',
     chunkSizeWarningLimit: 1200,

@@ -5,16 +5,20 @@ import { gsap } from '../../../lib/animations'
 import { hero } from '../../../data/home'
 import { HERO_DELAY } from '../../../lib/intro'
 import { prefersReducedMotion } from '../../../hooks/useReducedMotion'
-import imgSphere from '../../../assets/images/ai-glass-sphere-hero.jpg'
-import imgAutomation from '../../../assets/images/intelligent-automation.jpg'
-import imgApps from '../../../assets/images/custom-application-development.jpg'
-import imgCloud from '../../../assets/images/enterprise-cloud-solutions.jpg'
+import imgAi from '../../../assets/images/generative-ai-small-business-hd.webp'
+import imgAiMd from '../../../assets/images/generative-ai-small-business-md.webp'
+import imgAutomation from '../../../assets/images/ai-workflow-automation-laptop-hd.webp'
+import imgAutomationMd from '../../../assets/images/ai-workflow-automation-laptop-md.webp'
+import imgApps from '../../../assets/images/business-software-technology-hd.webp'
+import imgAppsMd from '../../../assets/images/business-software-technology-md.webp'
+import imgCloud from '../../../assets/images/cloud-enterprise-platform-hd.webp'
+import imgCloudMd from '../../../assets/images/cloud-enterprise-platform-md.webp'
 
 const slides = [
-  { label: 'Applied AI', src: imgSphere, pos: '60% 50%' },
-  { label: 'Intelligent Automation', src: imgAutomation, pos: '50% 40%' },
-  { label: 'Custom Applications', src: imgApps, pos: '50% 35%' },
-  { label: 'Cloud & Enterprise', src: imgCloud, pos: '50% 45%' },
+  { label: 'Applied AI', src: imgAi, md: imgAiMd, pos: '50% 50%' },
+  { label: 'Intelligent Automation', src: imgAutomation, md: imgAutomationMd, pos: '50% 50%' },
+  { label: 'Custom Applications', src: imgApps, md: imgAppsMd, pos: '50% 50%' },
+  { label: 'Cloud & Enterprise', src: imgCloud, md: imgCloudMd, pos: '50% 50%' },
 ]
 const DURATION = 6000
 
@@ -28,6 +32,11 @@ export function Hero() {
   const [cur, setCur] = useState(0)
   const [prev, setPrev] = useState(-1)
   const [paused, setPaused] = useState(false)
+
+  // Decode every slide up front so a change never waits on a large photo.
+  useEffect(() => {
+    section.current?.querySelectorAll<HTMLImageElement>('[data-slide-img]').forEach((im) => void im.decode().catch(() => {}))
+  }, [])
 
   const go = (i: number) => {
     if (i === cur) return
@@ -77,7 +86,10 @@ export function Hero() {
             >
               <img
                 src={s.src}
+                srcSet={`${s.md} 1200w, ${s.src} 2560w`}
+                sizes="(min-width: 1024px) 100vw, 220vw"
                 alt=""
+                data-slide-img
                 fetchPriority={i === 0 ? 'high' : 'low'}
                 decoding="async"
                 className="h-full w-full object-cover"
@@ -91,7 +103,7 @@ export function Hero() {
           )
         })}
       </div>
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[#1f1030]/60" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[#1f1030]/72 lg:bg-[#1f1030]/60" />
 
       <div data-hero="copy" className="container-x flex flex-1 flex-col justify-center pt-32 pb-12 sm:pt-36 lg:pt-40">
         <p data-hero="item" className="text-[0.7rem] font-bold tracking-[0.24em] text-white uppercase sm:text-[0.75rem]">

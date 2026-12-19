@@ -4,19 +4,19 @@ import { technologies } from '../../../data/services'
 import { SectionHeading, g, t } from '../../common/SectionHeading'
 import { useReducedMotion } from '../../../hooks/useReducedMotion'
 import { EASE_LIQUID } from '../../../lib/animations'
-import imgAi from '../../../assets/images/ai-software-development.jpg'
-import imgSphere from '../../../assets/images/ai-glass-sphere-hero.jpg'
-import imgAutomation from '../../../assets/images/intelligent-automation.jpg'
-import imgApps from '../../../assets/images/custom-application-development.jpg'
-import imgTeam from '../../../assets/images/divasprik-team-meeting.jpg'
-import imgCloud from '../../../assets/images/enterprise-cloud-solutions.jpg'
+import imgAi from '../../../assets/images/ai-connected-services-globe-md.webp'
+import imgMl from '../../../assets/images/ai-software-engineering-md.webp'
+import imgAutomation from '../../../assets/images/workflow-automation-integrations-md.webp'
+import imgApps from '../../../assets/images/mobile-app-development-md.webp'
+import imgData from '../../../assets/images/business-software-technology-md.webp'
+import imgCloud from '../../../assets/images/secure-cloud-platform-md.webp'
 
 const techImages: Record<string, string> = {
   ai: imgAi,
-  ml: imgSphere,
+  ml: imgMl,
   automation: imgAutomation,
   software: imgApps,
-  data: imgTeam,
+  data: imgData,
   cloud: imgCloud,
 }
 

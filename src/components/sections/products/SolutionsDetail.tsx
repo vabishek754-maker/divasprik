@@ -3,8 +3,19 @@ import { ArrowUpRight, Check } from 'lucide-react'
 import { services } from '../../../data/services'
 import { SectionHeading, g, t } from '../../common/SectionHeading'
 import { ServiceIcon } from '../../common/ServiceIcon'
-import { ServiceIllustration } from '../../common/ServiceIllustration'
 import { ScrollReveal } from '../../animations/ScrollReveal'
+import { ParallaxImage } from '../../animations/ParallaxImage'
+import imgAi from '../../../assets/images/ai-software-engineering-md.webp'
+import imgAutomation from '../../../assets/images/workflow-automation-integrations-md.webp'
+import imgApps from '../../../assets/images/mobile-app-development-md.webp'
+import imgCloud from '../../../assets/images/secure-cloud-platform-md.webp'
+
+const photos: Record<string, { src: string; alt: string }> = {
+  'ai-software-development': { src: imgAi, alt: 'Robotic hand typing on a laptop in a data centre' },
+  'ai-workflow-automation': { src: imgAutomation, alt: 'Messages flowing through a secure automated workflow into servers and dashboards' },
+  'custom-application-development': { src: imgApps, alt: 'Custom mobile app on a smartphone beside a laptop with its source code' },
+  'enterprise-cloud-solutions': { src: imgCloud, alt: 'Secure identity and key exchange between an application and a cloud platform' },
+}
 
 /** Detailed solution lines. The anchors match the old /services#… URLs. */
 export function SolutionsDetail() {
@@ -37,8 +48,10 @@ export function SolutionsDetail() {
                   </Link>
                 </div>
                 <div className={`lg:col-span-6 ${i % 2 ? 'lg:order-1' : ''}`}>
+                  {photos[s.id] && (
+                    <ParallaxImage src={photos[s.id].src} alt={photos[s.id].alt} depth={6} reveal={false} className="mb-5 aspect-[16/9] w-full rounded-[2rem]" />
+                  )}
                   <div className="bg-soft relative rounded-[2rem] p-7 sm:p-9">
-                    <ServiceIllustration name={s.icon} className="mb-6 h-24 w-full max-w-[16rem]" />
                     <p className="t-eyebrow mb-4">What&rsquo;s included</p>
                     <ul className="space-y-3">
                       {s.includes.map((inc) => (

@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import { gsap } from '../../../lib/animations'
 import { useReducedMotion } from '../../../hooks/useReducedMotion'
 import { Button } from '../../common/Button'
-import showcase from '../../../assets/images/ai-glass-sphere-hero.jpg'
+import showcase from '../../../assets/images/global-digital-solutions-hd.webp'
 
 /**
  * Cinematic scroll moment: the section pins, a framed image expands from a
@@ -53,7 +53,7 @@ export function ImmersiveShowcase() {
     return (
       <section aria-label="Divasprik vision" className="relative flex min-h-[85svh] items-end overflow-hidden">
         <img src={showcase} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
-        <div aria-hidden className="absolute inset-0 bg-[#1f1030]/65" />
+        <div aria-hidden className="absolute inset-0 bg-[#1f1030]/70" />
         {caption}
       </section>
     )
@@ -69,7 +69,7 @@ export function ImmersiveShowcase() {
         </div>
         <div data-sc="frame" className="absolute inset-0 flex items-end overflow-hidden" style={{ clipPath: 'inset(22% 26% 22% 26% round 2.75rem)' }}>
           <img data-sc="img" src={showcase} alt="" className="absolute inset-0 h-full w-full object-cover will-change-transform" loading="lazy" decoding="async" />
-          <div data-sc="shade" aria-hidden className="absolute inset-0 bg-[#1f1030]/65 opacity-0" />
+          <div data-sc="shade" aria-hidden className="absolute inset-0 bg-[#1f1030]/70 opacity-0" />
           {caption}
         </div>
       </div>

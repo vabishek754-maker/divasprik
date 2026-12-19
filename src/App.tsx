@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import { Navbar } from './components/layout/Navbar'
 import { Footer } from './components/layout/Footer'
+import { PageErrorBoundary } from './components/layout/PageErrorBoundary'
 import { PageTransition } from './components/layout/PageTransition'
 import { SmoothScroll } from './components/layout/SmoothScroll'
 import { Loader } from './components/layout/Loader'
@@ -60,6 +61,7 @@ export default function App() {
       <main id="main" tabIndex={-1} className="relative z-[2] outline-none">
         <AnimatePresence mode="wait" onExitComplete={onExitComplete}>
           <PageTransition key={location.pathname}>
+            <PageErrorBoundary>
             <Suspense fallback={<PageFallback />}>
               <Routes location={location}>
                 <Route path="/" element={<Home />} />
@@ -77,6 +79,7 @@ export default function App() {
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
+            </PageErrorBoundary>
           </PageTransition>
         </AnimatePresence>
       </main>
